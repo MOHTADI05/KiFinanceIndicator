@@ -6,13 +6,13 @@ redistribution of kline data before public launch.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+import json
+import time
+from datetime import UTC, datetime
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
-import json
-import time
 
 import pandas as pd
 
@@ -84,6 +84,25 @@ class BinanceMarketDataProvider(MarketDataProvider):
         # Prefer USDT pairs when equally matching.
         hits.sort(key=lambda h: (0 if h["quote"] == "USDT" else 1, h["symbol"]))
         return hits[:50]
+
+    def get_supported_timeframes(self) -> list[str]:
+        return list(BINANCE_INTERVALS.keys())
+
+    def get_latest_price(self, symbol: str) -> dict[str, Any]:
+        payload = self._get_json("/api/v3/ticker/price", {"symbol": symbol.upper()})
+        return {
+            "symbol": payload.get("symbol"),
+            "price": float(payload["price"]),
+            "provider": self.name,
+        }
+
+    def get_provider_metadata(self) -> dict[str, Any]:
+        return {
+            "name": self.name,
+            "venue": "binance_spot",
+            "asset_class": "crypto",
+            "license_todo": "verify Binance commercial display/redistribution ToS before launch",
+        }
 
     def get_candles(
         self,
@@ -196,5 +215,5 @@ class BinanceMarketDataProvider(MarketDataProvider):
 
 def _ensure_utc(dt: datetime) -> datetime:
     if dt.tzinfo is None:
-        return dt.replace(tzinfo=timezone.utc)
-    return dt.astimezone(timezone.utc)
+        return dt.replace(tzinfo=UTC)
+    return dt.astimezone(UTC)

@@ -10,9 +10,9 @@ from .twelvedata import TwelveDataMarketDataProvider
 from .validator import CandleValidationResult, validate_candles
 
 __all__ = [
-    "MarketDataProvider",
     "BinanceMarketDataProvider",
-    "TwelveDataMarketDataProvider",
     "CandleValidationResult",
+    "MarketDataProvider",
+    "TwelveDataMarketDataProvider",
     "validate_candles",
 ]
