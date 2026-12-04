@@ -6,7 +6,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api.v1 import analysis, health, markets
+from app.api.v1 import analysis, analyze, health, markets
 from app.core.config import get_settings
 from app.core.logging import setup_logging
 
@@ -31,6 +31,7 @@ app.add_middleware(
 app.include_router(health.router, prefix="/api/v1")
 app.include_router(markets.router, prefix="/api/v1")
 app.include_router(analysis.router, prefix="/api/v1")
+app.include_router(analyze.router, prefix="/api/v1")
 
 
 @app.exception_handler(Exception)

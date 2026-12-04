@@ -43,7 +43,11 @@ def get_current_user(
 ) -> AuthUser:
     if settings.dev_auth_bypass and credentials is None:
         uid = uuid.UUID(settings.dev_user_id)
-        _upsert_user(db, uid, "dev@localhost")
+        # shortcut: skip DB when Postgres is down so local demo still works
+        try:
+            _upsert_user(db, uid, "dev@localhost")
+        except Exception:
+            pass
         return AuthUser(id=uid, email="dev@localhost")
 
     if credentials is None:
