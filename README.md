@@ -6,7 +6,8 @@ Web SaaS for AI-assisted crypto chart analysis (screenshot + live OHLCV). **Not 
 
 - **Phase 0 done:** Kronos did not beat last-close → forecasts **experimental** (`Kronos-mini`, lookback 256). See `docs/kronos_validation.md`.
 - **Phase 1 done:** FastAPI foundation, schema, market routes, Docker Compose, Next shell, CI.
-- **Phase 2 (Kronos live analysis) done:** `POST /api/v1/analyze/market` → indicators + experimental Kronos-mini + directional outlook. UI: `/live`.
+- **Phase 2 done:** live market analysis + experimental Kronos-mini. UI: `/live`.
+- **Phase 3 (screenshot vision) done:** `POST /api/v1/analyze/image` + confirm → same Kronos pipeline. UI: `/upload`. Needs `OPENAI_API_KEY`.
 
 ## Quick start (local API)
 

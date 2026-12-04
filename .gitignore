@@ -11,6 +11,8 @@ __pycache__/
 !.env.example
 research/results/*.json
 !research/results/.gitkeep
+backend/uploads/
+uploads/
 *.pt
 *.bin
 *.safetensors
