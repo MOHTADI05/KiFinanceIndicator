@@ -1,0 +1,1 @@
+"""ChartDetector-Kronos backend package."""
